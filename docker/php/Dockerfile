@@ -8,9 +8,8 @@ RUN apt-get update && apt-get install -y \
  && docker-php-ext-install gd zip intl soap exif mysqli opcache sodium \
  && a2enmod rewrite
 
-RUN pecl install -o -f redis \
- && docker-php-ext-enable redis \
- && rm -rf /tmp/pear
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions redis
 
 # 무들 권장 PHP 설정
 RUN { \
