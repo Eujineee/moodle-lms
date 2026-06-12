@@ -6,8 +6,11 @@ RUN apt-get update && apt-get install -y \
     libicu-dev libxml2-dev libsodium-dev unzip git \
  && docker-php-ext-configure gd --with-freetype --with-jpeg \
  && docker-php-ext-install gd zip intl soap exif mysqli opcache sodium \
- && pecl install redis && docker-php-ext-enable redis \
  && a2enmod rewrite
+
+RUN pecl install -o -f redis \
+ && docker-php-ext-enable redis \
+ && rm -rf /tmp/pear
 
 # 무들 권장 PHP 설정
 RUN { \
